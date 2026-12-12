@@ -21,8 +21,8 @@ importers:
         specifier: 1.1.1
         version: 1.1.1(react@19.3.1)
       '@v0-sdk/react':
-        specifier: 3.0.13
-        version: 3.0.13(ai@7.0.179(zod@4.6.7))(react@19.3.1)(swr@2.5.1(react@19.3.1))
+        specifier: 4.0.3
+        version: 4.0.3(ai@7.0.179(zod@4.6.7))(react@19.3.1)(swr@2.5.1(react@19.3.1))
       ai:
         specifier: 7.0.179
         version: 7.0.179(zod@4.6.7)
@@ -2668,8 +2668,8 @@ packages:
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
-  '@v0-sdk/react@3.0.13':
-    resolution: {integrity: sha512-eY/prT2RoSssUx3/NlUkeoJAOV83CGi0F+33j8ddu1UWGIFf7NF9+2JhOdBb9Hqv0f33391bmWqeHamzWF72Kg==}
+  '@v0-sdk/react@4.0.3':
+    resolution: {integrity: sha512-3uQJaG/W0j1zS5+LPWDVeKuPGtjfbIs3YW0+2DF8s+jx6IMF0H/5ElfDwkvuPH0APxa/IGkvJdJS2fyMTnrYNg==}
     engines: {node: '>=18'}
     peerDependencies:
       ai: ^7.0.0
@@ -4605,6 +4605,9 @@ packages:
 
   v0@3.0.13:
     resolution: {integrity: sha512-BVv2uWgwPIO7NnyOz/cv/bM/VvNcC9J7OuK6Xrsevwng+8QjKYqu5qrvemXRxXhsxDwLeX67nV3CYB5mjMrNng==}
+
+  v0@4.0.3:
+    resolution: {integrity: sha512-P/oXq9KfFEL7VPa8UJDp9VLnfGW50Xnv7kKvhSL0aM3o+ZGsLOMZVxycRmtn2pSrIVLJaEBbiKQUzoCWFG5BTA==}
 
   validate-npm-package-name@7.0.2:
     resolution: {integrity: sha512-hVDIBwsRruT73PbK7uP5ebUt+ezEtCmzZz3F59BSr2F6OVFnJ/6h8liuvdLrQ88Xmnk6/+xGGuq+pG9WwTuy3A==}
@@ -6836,11 +6839,11 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@v0-sdk/react@3.0.13(ai@7.0.179(zod@4.6.7))(react@19.3.1)(swr@2.5.1(react@19.3.1))':
+  '@v0-sdk/react@4.0.3(ai@7.0.179(zod@4.6.7))(react@19.3.1)(swr@2.5.1(react@19.3.1))':
     dependencies:
       ai: 7.0.179(zod@4.6.7)
       react: 19.3.1
-      v0: 3.0.13
+      v0: 4.0.3
     optionalDependencies:
       swr: 2.5.1(react@19.3.1)
 
@@ -9108,6 +9111,12 @@ snapshots:
   util-deprecate@1.0.2: {}
 
   v0@3.0.13:
+    dependencies:
+      '@vercel/oidc': 3.8.9
+      bidc: 0.0.3
+      jsondiffpatch: 0.7.6
+
+  v0@4.0.3:
     dependencies:
       '@vercel/oidc': 3.8.9
       bidc: 0.0.3
