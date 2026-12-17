@@ -15,8 +15,8 @@ importers:
         specifier: 4.4.0
         version: 4.4.0
       '@hugeicons/react':
-        specifier: 1.1.10
-        version: 1.1.10(react@19.3.1)
+        specifier: 1.1.11
+        version: 1.1.11(react@19.3.1)
       '@streamdown/code':
         specifier: 1.1.1
         version: 1.1.1(react@19.3.1)
@@ -917,8 +917,8 @@ packages:
   '@hugeicons/core-free-icons@4.4.0':
     resolution: {integrity: sha512-7Mz8bmGoY6tZ6l3C2TXwNMLVSr0I8HPwjjFIERAuJFj3rWwLxdF2ZLkDqdrVuEE1dx5b/VXyIsP4WoSU6Q40KQ==}
 
-  '@hugeicons/react@1.1.10':
-    resolution: {integrity: sha512-9tAsd92yMVVGP+E+d8cM+wc0VnXuYZHNbWQi7TOe8k2neawmhiaFmVFbzyruejhOMa197/LbgvSED32ayUo3ZA==}
+  '@hugeicons/react@1.1.11':
+    resolution: {integrity: sha512-Y5Ric97LUUqLG90nGruzqRtmZqid1V2QvvCaTZ7bHRs8ahmHLBCVBPc01mhwNaGSiyuAwv33DMd9kkuKmHut3Q==}
     peerDependencies:
       react: '>=16.0.0'
 
@@ -5333,7 +5333,7 @@ snapshots:
 
   '@hugeicons/core-free-icons@4.4.0': {}
 
-  '@hugeicons/react@1.1.10(react@19.3.1)':
+  '@hugeicons/react@1.1.11(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
