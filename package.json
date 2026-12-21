@@ -37,7 +37,7 @@
     ]
   },
   "dependencies": {
-    "@ai-sdk/react": "4.0.205",
+    "@ai-sdk/react": "4.0.210",
     "@hugeicons/core-free-icons": "4.4.0",
     "@hugeicons/react": "1.1.11",
     "@streamdown/code": "1.1.1",
