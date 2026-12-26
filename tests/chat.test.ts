@@ -6,6 +6,7 @@ import {
   stopMessage,
   updateFiles,
 } from "@/features/chat/lib/chat-api";
+import { API_ERROR_CODES } from "@/lib/api-error-codes";
 import { getStreamChatId, openV0Stream } from "@/server/v0/stream";
 
 vi.mock("server-only", () => ({}));
@@ -82,7 +83,21 @@ test("skips preliminary updates and closes the iterator when a message identifie
 });
 
 test("an empty generation stream fails rather than creating a blank chat", async () => {
-  await expect(openV0Stream(async () => streamResult([]))).rejects.toThrow(
-    "v0 stream failed",
-  );
+  await expect(
+    openV0Stream(async () => streamResult([])),
+  ).rejects.toMatchObject({
+    status: 502,
+    message: "v0 stream failed",
+  });
+});
+
+test("preserves a rate limit reported before the stream ends", async () => {
+  const pending = openV0Stream(async ({ onSseError }) => {
+    onSseError(new Error("SSE failed: 429"));
+    return streamResult([]);
+  });
+  await expect(pending).rejects.toMatchObject({
+    status: 429,
+    code: API_ERROR_CODES.rateLimited,
+  });
 });
