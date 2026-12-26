@@ -6,14 +6,14 @@ import { LoginNotice } from "@/features/auth/components/login-notice";
 
 export const metadata: Metadata = { title: "Sign in" };
 
-export default function LoginPage() {
+export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <AuthCard
       title="Welcome back"
       description="Sign in to your account to continue"
       notice={
         <Suspense fallback={null}>
-          <LoginNotice />
+          <LoginNotice searchParams={searchParams} />
         </Suspense>
       }
     >

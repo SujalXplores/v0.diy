@@ -169,6 +169,7 @@ function QuestionField({
   onSelect: (labels: string[]) => void;
   onCustomText: (text: string) => void;
 }) {
+  const selectedLabels = new Set(selected);
   return (
     <FieldSet disabled={disabled}>
       <FieldLegend variant="label">{question.header}</FieldLegend>
@@ -177,7 +178,7 @@ function QuestionField({
         <div className="grid gap-1.5">
           {question.options.map((option) => {
             const id = `${question.id}-${option.id}`;
-            const isChecked = selected.includes(option.label);
+            const isChecked = selectedLabels.has(option.label);
             return (
               <FieldLabel key={option.id} htmlFor={id}>
                 <Field orientation="horizontal">
@@ -539,7 +540,6 @@ function ConnectTask({
     });
   const finishRef = useLatestRef(finish);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: finishRef is a ref; reading .current at call time is the point
   useEffect(() => {
     if (!isWaiting) {
       return;
@@ -567,7 +567,7 @@ function ConnectTask({
       cancelled = true;
       clearInterval(interval);
     };
-  }, [isWaiting, chatId, request.requestId]);
+  }, [isWaiting, chatId, request.requestId, finishRef]);
 
   return (
     <TaskCard

@@ -21,15 +21,17 @@ export function ChatsSkeleton() {
       <Skeleton className="mb-2 h-4 w-20" />
       <ItemGroup>
         {ROWS.map(({ id, width }) => (
-          <Item key={id} variant="outline" size="sm">
-            <ItemMedia>
-              <Skeleton className="size-4" />
-            </ItemMedia>
-            <ItemContent className="gap-1.5">
-              <Skeleton className={`h-3.5 ${width}`} />
-              <Skeleton className="h-3 w-28" />
-            </ItemContent>
-          </Item>
+          <li key={id}>
+            <Item variant="outline" size="sm">
+              <ItemMedia>
+                <Skeleton className="size-4" />
+              </ItemMedia>
+              <ItemContent className="gap-1.5">
+                <Skeleton className={`h-3.5 ${width}`} />
+                <Skeleton className="h-3 w-28" />
+              </ItemContent>
+            </Item>
+          </li>
         ))}
       </ItemGroup>
     </div>

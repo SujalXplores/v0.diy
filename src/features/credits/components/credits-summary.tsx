@@ -7,11 +7,12 @@ import { isApiKeyErrorCode } from "@/lib/api-error-codes";
 import { ApiRequestError } from "@/lib/http-client";
 import { CREDITS_URL, fetchCredits, type V0Credits } from "../lib/credits-api";
 
-const creditFormat = new Intl.NumberFormat(undefined, {
+const creditFormat = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2,
 });
 
-const dateFormat = new Intl.DateTimeFormat(undefined, {
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  timeZone: "UTC",
   month: "short",
   day: "numeric",
 });
@@ -22,7 +23,7 @@ function Balance({ credits }: { credits: V0Credits }) {
     ? Math.min(100, Math.max(0, (balance.remaining / balance.total) * 100))
     : 0;
   const details = [
-    cycleEndsAt && `Resets ${dateFormat.format(new Date(cycleEndsAt))}`,
+    cycleEndsAt && `Resets ${dateFormat.format(new Date(cycleEndsAt))} UTC`,
     usedThisWeek !== null &&
       `${creditFormat.format(usedThisWeek)} used in the last 7 days`,
   ].filter(Boolean);

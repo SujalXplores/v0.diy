@@ -19,12 +19,8 @@ const notFound = () => new NextResponse("Not found", { status: 404 });
 
 function redirectPreviewSubresource(request: NextRequest): NextResponse | null {
   const referer = request.headers.get("referer");
-  if (!(referer && URL.canParse(referer))) {
-    return null;
-  }
-
-  const refererUrl = new URL(referer);
-  if (refererUrl.host !== request.headers.get("host")) {
+  const refererUrl = referer ? URL.parse(referer) : null;
+  if (!refererUrl || refererUrl.host !== request.headers.get("host")) {
     return null;
   }
 

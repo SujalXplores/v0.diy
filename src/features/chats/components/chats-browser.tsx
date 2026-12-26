@@ -64,7 +64,7 @@ function ChatRow({ chat }: { chat: ChatSummary }) {
   const updatedAt = chat.updatedAt ?? chat.createdAt;
 
   return (
-    <Item asChild variant="outline" size="sm" role="listitem">
+    <Item asChild variant="outline" size="sm">
       <Link href={`/chats/${chat.id}`}>
         <ItemMedia variant="icon">
           <HugeiconsIcon icon={BubbleChatIcon} strokeWidth={2} />
@@ -99,42 +99,35 @@ function ChatRow({ chat }: { chat: ChatSummary }) {
   );
 }
 
-function EmptyState() {
+function EmptyState(
+  props: { query: string; onClear: () => void } | { query?: never },
+) {
   return (
     <Empty className="border">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <HugeiconsIcon icon={BubbleChatIcon} strokeWidth={2} />
+          <HugeiconsIcon
+            icon={props.query ? Search01Icon : BubbleChatIcon}
+            strokeWidth={2}
+          />
         </EmptyMedia>
-        <EmptyTitle>No chats yet</EmptyTitle>
+        <EmptyTitle>
+          {props.query ? `No chats match “${props.query}”` : "No chats yet"}
+        </EmptyTitle>
         <EmptyDescription>
-          Describe something you want to build. Every conversation you start
-          shows up here.
+          {props.query
+            ? "Check the spelling or try another name."
+            : "Describe something you want to build. Every conversation you start shows up here."}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <NewChatButton />
-      </EmptyContent>
-    </Empty>
-  );
-}
-
-function NoResults({ query, onClear }: { query: string; onClear: () => void }) {
-  return (
-    <Empty className="border">
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <HugeiconsIcon icon={Search01Icon} strokeWidth={2} />
-        </EmptyMedia>
-        <EmptyTitle>No chats match &ldquo;{query}&rdquo;</EmptyTitle>
-        <EmptyDescription>
-          Check the spelling or try another name.
-        </EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
-        <Button variant="outline" onClick={onClear}>
-          Clear search
-        </Button>
+        {props.query ? (
+          <Button variant="outline" onClick={props.onClear}>
+            Clear search
+          </Button>
+        ) : (
+          <NewChatButton />
+        )}
       </EmptyContent>
     </Empty>
   );
@@ -181,7 +174,7 @@ export function ChatsBrowser({ chats, legacyChats = [] }: ChatsBrowserProps) {
       />
 
       {visibleChats.length === 0 ? (
-        <NoResults query={query.trim()} onClear={() => setQuery("")} />
+        <EmptyState query={query.trim()} onClear={() => setQuery("")} />
       ) : (
         <div className="space-y-6">
           {groups.map((group) => (
@@ -191,7 +184,9 @@ export function ChatsBrowser({ chats, legacyChats = [] }: ChatsBrowserProps) {
               </h2>
               <ItemGroup>
                 {group.chats.map((chat) => (
-                  <ChatRow key={chat.id} chat={chat} />
+                  <li key={chat.id}>
+                    <ChatRow chat={chat} />
+                  </li>
                 ))}
               </ItemGroup>
             </section>

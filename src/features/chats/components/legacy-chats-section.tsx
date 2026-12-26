@@ -58,35 +58,37 @@ export function LegacyChatsSection({ chats }: { chats: LegacyChatSummary[] }) {
       </p>
       <ItemGroup>
         {chats.map((chat) => (
-          <Item key={chat.id} variant="outline" size="sm" role="listitem">
-            <ItemMedia variant="icon">
-              <HugeiconsIcon
-                icon={ArrowDataTransferHorizontalIcon}
-                strokeWidth={2}
-              />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>{chat.name}</ItemTitle>
-              <ItemDescription>
-                <time dateTime={chat.updatedAt} suppressHydrationWarning>
-                  Updated {formatRelativeTime(chat.updatedAt)}
-                </time>
-              </ItemDescription>
-            </ItemContent>
-            <ItemActions>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => migrate(chat)}
-                disabled={migratingId !== null}
-              >
-                {migratingId === chat.id && (
-                  <Spinner data-icon="inline-start" />
-                )}
-                {migratingId === chat.id ? "Migrating…" : "Migrate"}
-              </Button>
-            </ItemActions>
-          </Item>
+          <li key={chat.id}>
+            <Item variant="outline" size="sm">
+              <ItemMedia variant="icon">
+                <HugeiconsIcon
+                  icon={ArrowDataTransferHorizontalIcon}
+                  strokeWidth={2}
+                />
+              </ItemMedia>
+              <ItemContent>
+                <ItemTitle>{chat.name}</ItemTitle>
+                <ItemDescription>
+                  <time dateTime={chat.updatedAt} suppressHydrationWarning>
+                    Updated {formatRelativeTime(chat.updatedAt)}
+                  </time>
+                </ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => migrate(chat)}
+                  disabled={migratingId !== null}
+                >
+                  {migratingId === chat.id && (
+                    <Spinner data-icon="inline-start" />
+                  )}
+                  {migratingId === chat.id ? "Migrating…" : "Migrate"}
+                </Button>
+              </ItemActions>
+            </Item>
+          </li>
         ))}
       </ItemGroup>
     </section>

@@ -33,7 +33,7 @@ function PreviewThumbnail({ url, name }: { url: string; name: string }) {
       tabIndex={-1}
       aria-hidden="true"
       loading="lazy"
-      sandbox="allow-scripts allow-same-origin"
+      sandbox="allow-scripts"
       onLoad={() => setIsLoaded(true)}
       className={cn(
         "pointer-events-none absolute top-0 left-0 h-[400%] w-[400%] origin-top-left scale-25 border-0 bg-white opacity-0 transition-opacity duration-500",

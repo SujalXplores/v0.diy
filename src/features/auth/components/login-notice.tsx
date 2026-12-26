@@ -1,14 +1,13 @@
-"use client";
-
 import { BubbleChatIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useSearchParams } from "next/navigation";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-export function LoginNotice() {
-  const searchParams = useSearchParams();
-
-  if (searchParams.get("callbackUrl") !== "/") {
+export async function LoginNotice({
+  searchParams,
+}: Pick<PageProps<"/login">, "searchParams">) {
+  const { callbackUrl } = await searchParams;
+  const destination = Array.isArray(callbackUrl) ? callbackUrl[0] : callbackUrl;
+  if (destination !== "/") {
     return null;
   }
 

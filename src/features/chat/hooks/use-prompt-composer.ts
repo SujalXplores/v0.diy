@@ -52,8 +52,7 @@ export function usePromptComposer(scope: string) {
     const { added, rejected } = await createImageAttachments(
       files,
       attachments,
-    );
-    setIsProcessing(false);
+    ).finally(() => setIsProcessing(false));
 
     if (added.length > 0) {
       setAttachments((current) => [...current, ...added]);

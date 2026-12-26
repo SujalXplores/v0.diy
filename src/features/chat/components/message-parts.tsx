@@ -227,31 +227,61 @@ function AttachmentPart({ part }: { part: FilePart }) {
   );
 }
 
+function renderText(
+  part: Extract<ChatMessagePart, { type: "text" }>,
+  isAssistant: boolean,
+  isStreaming: boolean,
+): ReactNode {
+  const text = isAssistant ? visibleAssistantText(part.text) : part.text;
+  if (!text) {
+    return null;
+  }
+  if (!isAssistant) {
+    return <p className="whitespace-pre-wrap break-words">{text}</p>;
+  }
+  const streaming = isStreaming && part.state === "streaming";
+  return (
+    <Response
+      className="text-sm/relaxed"
+      mode={streaming ? "streaming" : "static"}
+      isAnimating={streaming}
+      parseIncompleteMarkdown={streaming}
+    >
+      {text}
+    </Response>
+  );
+}
+
+function ToolActivity({
+  part,
+}: {
+  part: Extract<ChatMessagePart, { type: "data-v0-tool-call" }>;
+}) {
+  const { input, output, status, toolDisplayName, name } = part.data;
+  const details = [
+    input !== undefined && `Input\n${formatValue(input)}`,
+    output !== undefined && `Output\n${formatValue(output)}`,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+  return (
+    <Activity
+      icon={Wrench01Icon}
+      title={status === "error" ? "Tool failed" : "Used"}
+      detail={toolDisplayName ?? humanize(name)}
+      details={details || undefined}
+      isError={status === "error"}
+    />
+  );
+}
+
 function renderPart(
   part: ChatMessagePart,
   { isAssistant, isStreaming }: { isAssistant: boolean; isStreaming: boolean },
 ): ReactNode {
   switch (part.type) {
-    case "text": {
-      const text = isAssistant ? visibleAssistantText(part.text) : part.text;
-      if (!text) {
-        return null;
-      }
-      if (!isAssistant) {
-        return <p className="whitespace-pre-wrap break-words">{text}</p>;
-      }
-      const streaming = isStreaming && part.state === "streaming";
-      return (
-        <Response
-          className="text-sm/relaxed"
-          mode={streaming ? "streaming" : "static"}
-          isAnimating={streaming}
-          parseIncompleteMarkdown={streaming}
-        >
-          {text}
-        </Response>
-      );
-    }
+    case "text":
+      return renderText(part, isAssistant, isStreaming);
     case "reasoning":
       return (
         <ThinkingPart
@@ -305,26 +335,8 @@ function renderPart(
           details={part.data.output}
         />
       );
-    case "data-v0-tool-call": {
-      const isError = part.data.status === "error";
-      const details = [
-        part.data.input !== undefined &&
-          `Input\n${formatValue(part.data.input)}`,
-        part.data.output !== undefined &&
-          `Output\n${formatValue(part.data.output)}`,
-      ]
-        .filter(Boolean)
-        .join("\n\n");
-      return (
-        <Activity
-          icon={Wrench01Icon}
-          title={isError ? "Tool failed" : "Used"}
-          detail={part.data.toolDisplayName ?? humanize(part.data.name)}
-          details={details || undefined}
-          isError={isError}
-        />
-      );
-    }
+    case "data-v0-tool-call":
+      return <ToolActivity part={part} />;
     case "data-v0-agent-action":
       return <AgentActionRow part={part} />;
     default:

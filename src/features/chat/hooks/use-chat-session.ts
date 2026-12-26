@@ -10,7 +10,7 @@ import {
   V0Transport,
   type V0UIMessage,
 } from "@v0-sdk/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useSWRConfig } from "swr";
 import { useV0ApiKeyModal } from "@/features/v0-api-key/context";
@@ -228,19 +228,19 @@ export function useChatSession({
   }
 
   const didAutoResumeRef = useRef(false);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: run once per mounted chat; the page remounts this per chat ID
-  useEffect(() => {
-    if (didAutoResumeRef.current) {
+  const resumeOnMount = useEffectEvent(() => {
+    if (!isMountedRef.current || didAutoResumeRef.current) {
       return;
     }
     didAutoResumeRef.current = true;
     if (mayBeGenerating(initialMessages)) {
       resume();
     }
-  }, []);
+  });
 
   useEffect(() => {
     isMountedRef.current = true;
+    queueMicrotask(() => resumeOnMount());
     return () => {
       isMountedRef.current = false;
       setTimeout(() => {
