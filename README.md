@@ -105,7 +105,7 @@ Streaming routes use `maxDuration = 60`, so they run on every Vercel plan, inclu
 ```mermaid
 flowchart LR
   B[Browser] -- prompt --> A[Next.js route handlers]
-  A -- user's encrypted key --> V[v0 Platform API v2]
+  A -- authenticated request --> V[v0 Platform API v2]
   V -- SSE stream --> A -- SSE stream --> B
   B -- iframe --> P[Preview origin]
   P -- signed token --> A
@@ -116,6 +116,8 @@ flowchart LR
 - **The chat UI** renders the stream with the AI SDK and `@v0-sdk/react`. Every agent step becomes a typed message part.
 - **Previews** load through a signed, short-lived token on a separate origin, so generated code never runs next to your session.
 - **PostgreSQL** (via Drizzle ORM) stores users, encrypted keys and which chats belong to whom. Chat content stays on v0.
+
+For a change to chat behavior, start with the [chat client](src/features/chat/lib/chat-api.ts), then follow the matching [route](src/app/api/chats) to the [stream adapter](src/server/v0/stream.ts). The adapter waits for the first usable update before returning; an empty stream is an error. The [chat tests](tests/chat.test.ts) exercise those boundaries without contacting v0.
 
 ## Tech stack
 
@@ -147,7 +149,10 @@ src/
 | `pnpm build` | Run migrations and build for production |
 | `pnpm db:generate` / `db:migrate` / `db:studio` | Create, apply and inspect Drizzle migrations |
 | `pnpm check:fix` | Lint and format with Biome |
-| `pnpm validate` | Biome, TypeScript and React Doctor, the same checks as CI |
+| `pnpm validate` | Biome, TypeScript, React Doctor and Vitest |
+| `pnpm test` | Unit, component and integration tests |
+| `pnpm test:coverage` | V8 summary, HTML and LCOV reports in `coverage/` |
+| `pnpm test:e2e` | Chromium navigation tests against a temporary local server |
 
 ## Contributing
 
@@ -160,6 +165,14 @@ Issues and pull requests are welcome. For anything big, open an issue first so w
 Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Testing
+
+After `pnpm install --frozen-lockfile`, run `pnpm test`. The suite uses synthetic responses and does not need a v0 key or a running database. It does not exercise live generation.
+
+Install Chromium once with `pnpm exec playwright install chromium`, then run `pnpm test:e2e`. Stop any existing Next.js dev server in this checkout first. Playwright starts its own server on `127.0.0.1:3219`. The smoke test switches between sign-in and registration without submitting credentials.
+
+CI runs both suites on pull requests and pushes to `main`. Download the `coverage` artifact for Vitest results across `src`, including untested files. Browser tests do not contribute to this report.
+
+See the [testing and release policy](CONTRIBUTING.md), [changelog](CHANGELOG.md) and [private security reporting instructions](SECURITY.md).
 
 This project is tested with BrowserStack.
 

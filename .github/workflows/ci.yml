@@ -37,3 +37,18 @@ jobs:
 
       - name: React Doctor
         run: pnpm lint:react
+
+      - name: Unit and integration tests
+        run: pnpm test:coverage
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 14
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Browser tests
+        run: pnpm test:e2e

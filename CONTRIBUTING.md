@@ -27,7 +27,7 @@ Open http://localhost:3000, create an account and add your v0 API key from the a
 
 1. Fork the repo and create a branch from `main`.
 2. Make your change. If it touches the database schema, run `pnpm db:generate` and commit the new migration.
-3. Run `pnpm validate`. It runs Biome, the TypeScript check and React Doctor. CI runs the same checks.
+3. Run `pnpm validate` for Biome, TypeScript, React Doctor and Vitest. For UI flows, also run [the browser suite](README.md#testing).
 4. Open a pull request against `main`.
 
 Useful scripts:
@@ -38,6 +38,18 @@ Useful scripts:
 | `pnpm check:fix` | Format and lint with Biome, applying safe fixes |
 | `pnpm typecheck` | Generate route types and run `tsc` |
 | `pnpm db:studio` | Browse the database with Drizzle Studio |
+
+## Testing policy
+
+Add automated tests in the same pull request as new functionality or changed behavior. Include the expected result and a relevant failure or boundary case. For bug fixes, reproduce the failure with a regression test before fixing it. Explain any untestable behavior and manual checks in the PR.
+
+Use `tests/*.test.ts` for logic and integrations, `tests/*.test.tsx` for DOM interactions and `e2e/*.spec.ts` for browser journeys. Use synthetic fixtures at external boundaries. Never require a real account, paid generation or production data. Run `pnpm test:coverage` to inspect missed branches. Resolve warnings and failed checks before merging.
+
+## Releases
+
+Record user-visible changes under [Unreleased](CHANGELOG.md#unreleased). Explain migration steps, environment changes and compatibility impact for self-hosters. Use semantic versions: major for incompatible changes, minor for compatible features and patch for compatible fixes.
+
+Before publishing, verify CI on the release commit, review the coverage report and confirm database migrations on a disposable instance. Set the package version, move Unreleased entries into a dated version section and leave a new Unreleased heading. Tag the verified revision as `vX.Y.Z` and publish the matching notes on GitHub, including any assigned advisory IDs for disclosed fixes. Do not publish private reports.
 
 ## Commit messages
 
@@ -52,7 +64,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): 
 
 ## Security
 
-Do not open a public issue for a security problem. Email sujal.shah.dev@gmail.com instead.
+Follow the [private reporting process](SECURITY.md). Do not open a public issue for a security problem.
 
 ## Code of conduct
 
