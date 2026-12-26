@@ -81,6 +81,7 @@ function toMessageSnapshot(
     content: "",
     parts: [],
     finishReason: null,
+    filesStatus: "pending",
     restorable: false,
     authorId: null,
     createdAt: new Date(),
