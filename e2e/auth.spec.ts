@@ -3,11 +3,12 @@ import { expect, test } from "@playwright/test";
 test("the saved prompt notice only appears for a return to the composer", async ({
   page,
 }) => {
-  const notice = page.getByText("Sign in to start chatting");
+  const main = page.getByRole("main");
+  const notice = main.getByText("Sign in to start chatting");
   await page.goto("/login?callbackUrl=%2F");
   await expect(notice).toBeVisible();
   await page.goto("/login?callbackUrl=%2Fchats");
-  await expect(page.getByText("Welcome back")).toBeVisible();
+  await expect(main.getByText("Welcome back")).toBeVisible();
   await expect(notice).toHaveCount(0);
 });
 
