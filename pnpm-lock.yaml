@@ -12,8 +12,8 @@ importers:
         specifier: 4.0.217
         version: 4.0.217(react@19.3.1)(zod@4.6.7)
       '@hugeicons/core-free-icons':
-        specifier: 4.5.1
-        version: 4.5.1
+        specifier: 4.5.2
+        version: 4.5.2
       '@hugeicons/react':
         specifier: 1.1.11
         version: 1.1.11(react@19.3.1)
@@ -933,8 +933,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@hugeicons/core-free-icons@4.5.1':
-    resolution: {integrity: sha512-tufgZAhqSRbGedE6mFWB1lCWwsYa+qnKty6k78H8wJ/fNaAlY64YqP5i8eT9Mnm1I/JJGNRg93ILRmgsgKEMYA==}
+  '@hugeicons/core-free-icons@4.5.2':
+    resolution: {integrity: sha512-0c7HkO43UsyVca3NNXELOdH0NA0RMe8Wflvp/RZYImwXOHbtk3+CQK0jkOAsjnicxI91fzaYDf1I7CxJxrKfLg==}
 
   '@hugeicons/react@1.1.11':
     resolution: {integrity: sha512-Y5Ric97LUUqLG90nGruzqRtmZqid1V2QvvCaTZ7bHRs8ahmHLBCVBPc01mhwNaGSiyuAwv33DMd9kkuKmHut3Q==}
@@ -5882,7 +5882,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@hugeicons/core-free-icons@4.5.1': {}
+  '@hugeicons/core-free-icons@4.5.2': {}
 
   '@hugeicons/react@1.1.11(react@19.3.1)':
     dependencies:
